@@ -1,6 +1,6 @@
 # HistoMethyl
 
-HistoMethyl is a methylation-aware pathology foundation model for whole-slide H&E images. This repository contains the public evaluation and inference code only. It includes the model architecture needed to load released HistoMethyl checkpoints, build slide embeddings, and train downstream task heads for mutation, morphology, receptor status, survival, and DNA methylation beta-value prediction.
+HistoMethyl is a methylation-aware pathology foundation model for whole-slide H&E images. This repository contains the public evaluation and inference code. It includes the model architecture needed to load released HistoMethyl checkpoints, build slide embeddings, and train downstream task heads for mutation, morphology, receptor status, survival, and DNA methylation beta-value prediction.
 
 Pretraining code, paper plotting code, logs, checkpoints, generated outputs, and private data files are intentionally excluded.
 
