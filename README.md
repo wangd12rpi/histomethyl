@@ -69,12 +69,21 @@ This is the default path used by the release configs. You can override it with:
 export HISTOMETHYL_CPGPT_ROOT=/path/to/cpgpt_files
 ```
 
-HistoMethyl checkpoints will be released separately on Hugging Face. After download, place them for example as:
+Released HistoMethyl checkpoints are hosted on Hugging Face at [wangd12/HistoMethyl](https://huggingface.co/wangd12/HistoMethyl). One checkpoint is provided for each backbone:
+
+- `histomethyl_feather.ckpt`
+- `histomethyl_feather_hparams.yaml`
+- `histomethyl_gigapath.ckpt`
+- `histomethyl_gigapath_hparams.yaml`
+
+After download, place the checkpoint and matching hparams file for the backbone you want to run, for example:
 
 ```text
 checkpoints/
   histomethyl_feather.ckpt
   histomethyl_feather_hparams.yaml
+  histomethyl_gigapath.ckpt
+  histomethyl_gigapath_hparams.yaml
 ```
 
 Then edit `experiments/eval_configs/embed.yaml` if your filenames or paths differ.
