@@ -1,0 +1,43 @@
+cache:
+  dir: ${project_root:}/experiments/evaluation/cache
+
+dataset:
+  index_path: ${project_root:}/data/example_index.jsonl
+  root_dir: ${project_root:}/data
+
+  # Only required for CpGPT/DNAm embedders. Image-only HistoMethyl inference
+  # can leave these paths in place without using them.
+  cpgpt_vocab_path: ${project_root:}/data/cpgpt_files/dependencies/model/vocab/large.json
+  processed_beta_dir: null
+  dropna: true
+
+  tcga:
+    field: project_id
+    projects: null
+
+runtime:
+  device: cuda
+  batch_size: 1
+  normalize_output: true
+
+baselines:
+  gigapath_base:
+    enabled: false
+  trident:
+    enabled: false
+    models:
+      - name: feather
+        patch_encoder: conch_v15
+        slide_encoder: feather
+  cpgpt_base:
+    enabled: false
+    cpgpt_root: ${project_root:}/data/cpgpt_files
+    model_name: large
+
+clip:
+  enabled: true
+  embedders:
+    - clip_feather
+  models:
+    - checkpoint_path: ${project_root:}/checkpoints/histomethyl_feather.ckpt
+      hparams_path: ${project_root:}/checkpoints/histomethyl_feather_hparams.yaml

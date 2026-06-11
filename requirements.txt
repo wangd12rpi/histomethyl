@@ -1,0 +1,4 @@
+-e .
+
+# External model integrations used by the image encoders:
+# install GigaPath, TRIDENT, and CpGPT separately following README.md.

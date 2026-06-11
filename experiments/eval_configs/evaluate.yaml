@@ -1,0 +1,89 @@
+cache:
+  dir: ${project_root:}/experiments/evaluation/cache
+
+output:
+  dir: ${project_root:}/experiments/evaluation/outputs
+  results_file: results.json
+  results_full_file: results_full.json
+  result_avg_file: result_avg.json
+  tasks_summary_file: tasks_summary.json
+
+dataset:
+  index_path: ${project_root:}/data/example_index.jsonl
+  root_dir: ${project_root:}/data
+  cpgpt_vocab_path: ${project_root:}/data/cpgpt_files/dependencies/model/vocab/large.json
+  processed_beta_dir: null
+  dropna: true
+  tcga:
+    field: project_id
+
+protocol:
+  type: cv
+  folds: 5
+  seed: 42
+  seeds: [42, 43, 44]
+  test_size: 0.2
+
+classifier:
+  type: nn
+  device: cuda
+  hidden_dim: 256
+  epochs: 50
+  batch_size: 64
+  lr: 0.0003
+  weight_decay: 0.0
+  show_progress: false
+
+metrics:
+  classification:
+    - auroc_macro
+    - auprc_macro
+  survival:
+    - c_index
+
+model_selection:
+  enabled: false
+  metric: auroc_macro
+
+tasks:
+  example_mutation:
+    enabled: false
+    type: binary
+    projects:
+      - TCGA-GBM
+    label_field: labels.mutations.TP53
+    positive_label: true
+    negative_label: false
+
+  example_morphology:
+    enabled: false
+    type: binary
+    projects:
+      - TCGA-BRCA
+    label_field: diagnosis.morphology
+    positive_label: 8520/3
+    negative_label: 8500/3
+
+  example_receptor_status:
+    enabled: false
+    type: binary
+    projects:
+      - TCGA-BRCA
+    label_field: labels.brca_receptors.er_status_by_ihc
+    positive_label: Positive
+    negative_label: Negative
+
+  example_survival:
+    enabled: false
+    type: survival
+    projects:
+      - TCGA-GBM
+    time_field: labels.survival.os_time
+    event_field: labels.survival.os_event
+
+filter_sets:
+  - name: high_tumor_purity
+    filters:
+      - field: slide.slide_qc.percent_tumor_cells
+        min: 85
+        missing: drop
